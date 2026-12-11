@@ -10,14 +10,6 @@
 
 ---
 
-## Aperçu de l'Interface
-
-![Démo DocuMind-Agent](docs/demo.png)
-
-*(Note : placez votre capture d'écran dans le dossier `docs/` sous le nom `demo.png` avant de pousser le projet sur GitHub.)*
-
----
-
 ## Architecture du Système
 
 ```text
