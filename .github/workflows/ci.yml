@@ -1,0 +1,32 @@
+name: CI - Tests & Qualité DocuMind-Agent
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  pytest-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installation des dépendances
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Exécution des tests unitaires et sécurité (Pytest)
+        working-directory: backend
+        env:
+          DATABASE_URL: "sqlite:///./test_ci.db"
+        run: |
+          pytest -v
